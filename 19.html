@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 17 Unlocked</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+p {
+  max-width: 600px;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 25px;
+  background: #aaa;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: white;
+  color: black;
+}
+
+.moon {
+  width: 300px;
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255,255,255,0.3);
+  transition: transform 2s ease;
+}
+
+.rotate {
+  transform: rotate(360deg);
+}
+
+.xp-container {
+  width: 300px;
+  height: 20px;
+  background: #333;
+  border-radius: 20px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.xp-bar {
+  height: 100%;
+  width: 0%;
+  background: white;
+  transition: width 3s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: white;
+  top: -10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="landing">
+  <img src="moon.png" class="moon" id="moon">
+  <h1>On April 19, 2009...</h1>
+  <p>The universe changed forever.</p>
+  <button onclick="start()">Reveal The Story</button>
+</section>
+
+<section id="story" class="hidden">
+  <h1>Level 17 Unlocked 🎮</h1>
+  <p>You have officially survived 17 years of chaos.</p>
+  <div class="xp-container">
+    <div class="xp-bar" id="xp"></div>
+  </div>
+  <button onclick="celebrate()">Click 17 Times</button>
+</section>
+
+<script>
+let clickCount = 0;
+
+function start() {
+  document.getElementById("landing").classList.add("hidden");
+  document.getElementById("story").classList.remove("hidden");
+
+  document.getElementById("moon").classList.add("rotate");
+  setTimeout(() => {
+    document.getElementById("xp").style.width = "100%";
+  }, 500);
+}
+
+function celebrate() {
+  clickCount++;
+  if (clickCount >= 17) {
+    for (let i = 0; i < 50; i++) {
+      let conf = document.createElement("div");
+      conf.classList.add("confetti");
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 3000);
+    }
+    alert("Mission Status: LEGENDARY.");
+  }
+}
+</script>
+
+</body>
+</html>
